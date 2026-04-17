@@ -1,0 +1,361 @@
+---
+title: "I replaced my entire stack with Postgres..."
+video_id: "TdondBmyNXc"
+url: "https://www.youtube.com/watch?v=TdondBmyNXc"
+author: "The Coding Gopher"
+transcript_lang: "en"
+requested_langs: "en"
+fetched_at: "2026-04-17T01:10:12Z"
+---
+
+# I replaced my entire stack with Postgres...
+
+**Video:** <https://www.youtube.com/watch?v=TdondBmyNXc>
+
+**Channel:** [The Coding Gopher](https://www.youtube.com/@TheCodingGopher)
+
+## Transcript
+
+- [0:00](https://www.youtube.com/watch?v=TdondBmyNXc&t=0s) I just replaced my entire tech stack
+- [0:01](https://www.youtube.com/watch?v=TdondBmyNXc&t=1s) with Postgress. Modern software
+- [0:03](https://www.youtube.com/watch?v=TdondBmyNXc&t=3s) engineering has basically become a
+- [0:04](https://www.youtube.com/watch?v=TdondBmyNXc&t=4s) subscription management simulator. We've
+- [0:06](https://www.youtube.com/watch?v=TdondBmyNXc&t=6s) been gaslit by cloud vendors into
+- [0:08](https://www.youtube.com/watch?v=TdondBmyNXc&t=8s) believing that to build even a basic
+- [0:10](https://www.youtube.com/watch?v=TdondBmyNXc&t=10s) application, we need to stitch together
+- [0:12](https://www.youtube.com/watch?v=TdondBmyNXc&t=12s) a fragile distributed web of highly
+- [0:14](https://www.youtube.com/watch?v=TdondBmyNXc&t=14s) specialized microservices. You wire up a
+- [0:16](https://www.youtube.com/watch?v=TdondBmyNXc&t=16s) Reddus instance for caching, a CFKA
+- [0:18](https://www.youtube.com/watch?v=TdondBmyNXc&t=18s) cluster for background jobs, elastic
+- [0:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=20s) search just to power a simple search bar
+- [0:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=22s) and a dedicated vector database for that
+- [0:24](https://www.youtube.com/watch?v=TdondBmyNXc&t=24s) one AI feature you tacked on. By the
+- [0:26](https://www.youtube.com/watch?v=TdondBmyNXc&t=26s) time you finally deploy your app to your
+- [0:28](https://www.youtube.com/watch?v=TdondBmyNXc&t=28s) highly demanding user base of yourself
+- [0:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=30s) and your mom, you're paying a dozen
+- [0:32](https://www.youtube.com/watch?v=TdondBmyNXc&t=32s) different Y Combinatorbacked SAS
+- [0:33](https://www.youtube.com/watch?v=TdondBmyNXc&t=33s) startups just to keep the lights on. It
+- [0:35](https://www.youtube.com/watch?v=TdondBmyNXc&t=35s) is an overengineered, wildly overpriced
+- [0:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=37s) trap. But what if I told you that you
+- [0:39](https://www.youtube.com/watch?v=TdondBmyNXc&t=39s) could take almost all of those shiny
+- [0:40](https://www.youtube.com/watch?v=TdondBmyNXc&t=40s) cloud dependencies, toss them directly
+- [0:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=42s) into the incinerator and replace them
+- [0:43](https://www.youtube.com/watch?v=TdondBmyNXc&t=43s) with a single piece of boring
+- [0:45](https://www.youtube.com/watch?v=TdondBmyNXc&t=45s) 30-year-old open-source software? The
+- [0:47](https://www.youtube.com/watch?v=TdondBmyNXc&t=47s) dirty little secret the tech industry
+- [0:49](https://www.youtube.com/watch?v=TdondBmyNXc&t=49s) doesn't want you to know is that one
+- [0:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=50s) battle tested tool cannibalize your
+- [0:52](https://www.youtube.com/watch?v=TdondBmyNXc&t=52s) entire architecture. Today we're
+- [0:54](https://www.youtube.com/watch?v=TdondBmyNXc&t=54s) stripping your stack down to one
+- [0:56](https://www.youtube.com/watch?v=TdondBmyNXc&t=56s) unstoppable source of truth, PostgreSQL.
+- [0:58](https://www.youtube.com/watch?v=TdondBmyNXc&t=58s) Here's how you use Postgress to replace
+- [1:00](https://www.youtube.com/watch?v=TdondBmyNXc&t=60s) literally everything. Before we start
+- [1:02](https://www.youtube.com/watch?v=TdondBmyNXc&t=62s) violently dismantling your current
+- [1:03](https://www.youtube.com/watch?v=TdondBmyNXc&t=63s) architecture, let's look at the weapon
+- [1:05](https://www.youtube.com/watch?v=TdondBmyNXc&t=65s) that we're using. At its core,
+- [1:06](https://www.youtube.com/watch?v=TdondBmyNXc&t=66s) Postcrestql is an open- source object
+- [1:09](https://www.youtube.com/watch?v=TdondBmyNXc&t=69s) relational database system that has been
+- [1:10](https://www.youtube.com/watch?v=TdondBmyNXc&t=70s) in active development for over three
+- [1:12](https://www.youtube.com/watch?v=TdondBmyNXc&t=72s) decades. Out of the box, it gives you
+- [1:13](https://www.youtube.com/watch?v=TdondBmyNXc&t=73s) rocksolid acid compliance, meaning when
+- [1:16](https://www.youtube.com/watch?v=TdondBmyNXc&t=76s) your cheap cloud server inevitably
+- [1:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=77s) crashes, your user data isn't corrupted.
+- [1:19](https://www.youtube.com/watch?v=TdondBmyNXc&t=79s) But the real reason it cannibalize your
+- [1:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=80s) entire stack is its extensibility. It
+- [1:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=82s) doesn't just store standard rows and
+- [1:24](https://www.youtube.com/watch?v=TdondBmyNXc&t=84s) columns. It supports advanced custom
+- [1:25](https://www.youtube.com/watch?v=TdondBmyNXc&t=85s) data types, multi-dimensional arrays,
+- [1:27](https://www.youtube.com/watch?v=TdondBmyNXc&t=87s) geometric shapes, and key value stores.
+- [1:29](https://www.youtube.com/watch?v=TdondBmyNXc&t=89s) This architectural flexibility has led
+- [1:31](https://www.youtube.com/watch?v=TdondBmyNXc&t=91s) to a massive ecosystem of thirdparty
+- [1:33](https://www.youtube.com/watch?v=TdondBmyNXc&t=93s) extensions. It's basically the Skyrim of
+- [1:35](https://www.youtube.com/watch?v=TdondBmyNXc&t=95s) databases, a rockolid foundation that
+- [1:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=97s) you can aggressively mod until it does
+- [1:39](https://www.youtube.com/watch?v=TdondBmyNXc&t=99s) exactly what you want. Here is how you
+- [1:41](https://www.youtube.com/watch?v=TdondBmyNXc&t=101s) use it to replace everything. One of the
+- [1:43](https://www.youtube.com/watch?v=TdondBmyNXc&t=103s) great debates among web developers is
+- [1:45](https://www.youtube.com/watch?v=TdondBmyNXc&t=105s) SQL versus NoSQL. And the core selling
+- [1:47](https://www.youtube.com/watch?v=TdondBmyNXc&t=107s) point of NoSQL is handling unstructured
+- [1:49](https://www.youtube.com/watch?v=TdondBmyNXc&t=109s) data. You no longer need a separate
+- [1:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=110s) database like MongoDB just to do this.
+- [1:52](https://www.youtube.com/watch?v=TdondBmyNXc&t=112s) Postgress offers deeply integrated
+- [1:54](https://www.youtube.com/watch?v=TdondBmyNXc&t=114s) native support for JSON through its JSON
+- [1:56](https://www.youtube.com/watch?v=TdondBmyNXc&t=116s) B data type which fundamentally changes
+- [1:58](https://www.youtube.com/watch?v=TdondBmyNXc&t=118s) how data is processed. The B stands for
+- [2:00](https://www.youtube.com/watch?v=TdondBmyNXc&t=120s) binary. Unlike standard text storage
+- [2:02](https://www.youtube.com/watch?v=TdondBmyNXc&t=122s) that must be parsed every time a query
+- [2:04](https://www.youtube.com/watch?v=TdondBmyNXc&t=124s) is run, JSON B converts your JSON
+- [2:06](https://www.youtube.com/watch?v=TdondBmyNXc&t=126s) payload into a decomposed binary format
+- [2:08](https://www.youtube.com/watch?v=TdondBmyNXc&t=128s) at the moment of insertion. The true
+- [2:10](https://www.youtube.com/watch?v=TdondBmyNXc&t=130s) magic unlocks when you apply a gin or
+- [2:12](https://www.youtube.com/watch?v=TdondBmyNXc&t=132s) generalized inverted index to this
+- [2:14](https://www.youtube.com/watch?v=TdondBmyNXc&t=134s) column. An inverted index works exactly
+- [2:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=137s) like the index at the back of a
+- [2:18](https://www.youtube.com/watch?v=TdondBmyNXc&t=138s) textbook. Instead of scanning every
+- [2:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=140s) database row looking for a specific key,
+- [2:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=142s) the index maps the keys directly to the
+- [2:24](https://www.youtube.com/watch?v=TdondBmyNXc&t=144s) row IDs where they exist. This allows
+- [2:26](https://www.youtube.com/watch?v=TdondBmyNXc&t=146s) you to query deeply nested JSON
+- [2:28](https://www.youtube.com/watch?v=TdondBmyNXc&t=148s) properties instantly and join those
+- [2:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=150s) documents with traditional relational
+- [2:31](https://www.youtube.com/watch?v=TdondBmyNXc&t=151s) tables in a single asset compliant
+- [2:33](https://www.youtube.com/watch?v=TdondBmyNXc&t=153s) transaction. You get the exact schema
+- [2:35](https://www.youtube.com/watch?v=TdondBmyNXc&t=155s) flexibility of NoSQL without sacrificing
+- [2:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=157s) data integrity. Provisioning Rabbit MQ
+- [2:40](https://www.youtube.com/watch?v=TdondBmyNXc&t=160s) or Reddus purely for reliable task
+- [2:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=162s) distribution introduces massive
+- [2:43](https://www.youtube.com/watch?v=TdondBmyNXc&t=163s) architectural overhead. But building a
+- [2:45](https://www.youtube.com/watch?v=TdondBmyNXc&t=165s) queue in a standard SQL database usually
+- [2:47](https://www.youtube.com/watch?v=TdondBmyNXc&t=167s) leads to deadlocks. Postgress solved
+- [2:49](https://www.youtube.com/watch?v=TdondBmyNXc&t=169s) this elegantly with its native
+- [2:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=170s) concurrency control, specifically the
+- [2:52](https://www.youtube.com/watch?v=TdondBmyNXc&t=172s) four update skip locked clause. When
+- [2:55](https://www.youtube.com/watch?v=TdondBmyNXc&t=175s) building a background worker system, the
+- [2:57](https://www.youtube.com/watch?v=TdondBmyNXc&t=177s) traditional problem is that two workers
+- [2:59](https://www.youtube.com/watch?v=TdondBmyNXc&t=179s) might try to grab the same pending job
+- [3:01](https://www.youtube.com/watch?v=TdondBmyNXc&t=181s) row at the exact same time. One locks it
+- [3:03](https://www.youtube.com/watch?v=TdondBmyNXc&t=183s) and the other gets stuck waiting. Adding
+- [3:05](https://www.youtube.com/watch?v=TdondBmyNXc&t=185s) skip locked changes the physics of the
+- [3:07](https://www.youtube.com/watch?v=TdondBmyNXc&t=187s) query. It instructs the database engine,
+- [3:09](https://www.youtube.com/watch?v=TdondBmyNXc&t=189s) grab the first available row, lock it so
+- [3:11](https://www.youtube.com/watch?v=TdondBmyNXc&t=191s) no one else can touch it. But if you hit
+- [3:13](https://www.youtube.com/watch?v=TdondBmyNXc&t=193s) a row that is already locked by another
+- [3:15](https://www.youtube.com/watch?v=TdondBmyNXc&t=195s) worker, don't wait. Just skip it and
+- [3:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=197s) grab the next one. This turns a standard
+- [3:19](https://www.youtube.com/watch?v=TdondBmyNXc&t=199s) relational table into a highly
+- [3:21](https://www.youtube.com/watch?v=TdondBmyNXc&t=201s) concurrent weight-free message cue
+- [3:23](https://www.youtube.com/watch?v=TdondBmyNXc&t=203s) capable of processing thousands of jobs
+- [3:25](https://www.youtube.com/watch?v=TdondBmyNXc&t=205s) per second. While specialized tools like
+- [3:27](https://www.youtube.com/watch?v=TdondBmyNXc&t=207s) Elastic Search are mandatory for
+- [3:28](https://www.youtube.com/watch?v=TdondBmyNXc&t=208s) globally distributed log analysis, using
+- [3:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=210s) them just to power a search bar in your
+- [3:32](https://www.youtube.com/watch?v=TdondBmyNXc&t=212s) app is massive overkill. Postgress is
+- [3:34](https://www.youtube.com/watch?v=TdondBmyNXc&t=214s) fully equipped to power advanced full
+- [3:36](https://www.youtube.com/watch?v=TdondBmyNXc&t=216s) text search directly by stripping
+- [3:38](https://www.youtube.com/watch?v=TdondBmyNXc&t=218s) language down to its mechanical roots
+- [3:40](https://www.youtube.com/watch?v=TdondBmyNXc&t=220s) using TS vector and TS query. When you
+- [3:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=222s) insert text into a TS vector column,
+- [3:44](https://www.youtube.com/watch?v=TdondBmyNXc&t=224s) Postgress parses it, removes useless
+- [3:47](https://www.youtube.com/watch?v=TdondBmyNXc&t=227s) stop words, and applies linguistic
+- [3:48](https://www.youtube.com/watch?v=TdondBmyNXc&t=228s) stemming. So a word like running simply
+- [3:51](https://www.youtube.com/watch?v=TdondBmyNXc&t=231s) becomes run. Furthermore, you can apply
+- [3:53](https://www.youtube.com/watch?v=TdondBmyNXc&t=233s) the pg triagram extension for fuzzy
+- [3:56](https://www.youtube.com/watch?v=TdondBmyNXc&t=236s) matching, the ability to find accurate
+- [3:58](https://www.youtube.com/watch?v=TdondBmyNXc&t=238s) results even when a user makes a typo.
+- [4:00](https://www.youtube.com/watch?v=TdondBmyNXc&t=240s) It does this using triagrams, which
+- [4:02](https://www.youtube.com/watch?v=TdondBmyNXc&t=242s) simply breaks words down into
+- [4:03](https://www.youtube.com/watch?v=TdondBmyNXc&t=243s) three-letter chunks. If a user misspells
+- [4:05](https://www.youtube.com/watch?v=TdondBmyNXc&t=245s) Postgrql as Postgress with two S's, the
+- [4:08](https://www.youtube.com/watch?v=TdondBmyNXc&t=248s) database doesn't look for an exact
+- [4:09](https://www.youtube.com/watch?v=TdondBmyNXc&t=249s) match. It finds the overlapping
+- [4:11](https://www.youtube.com/watch?v=TdondBmyNXc&t=251s) three-letter patterns and returns the
+- [4:13](https://www.youtube.com/watch?v=TdondBmyNXc&t=253s) correct result anyway, giving you a
+- [4:15](https://www.youtube.com/watch?v=TdondBmyNXc&t=255s) highly performant typo tolerant search
+- [4:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=257s) engine without syncing data to a
+- [4:18](https://www.youtube.com/watch?v=TdondBmyNXc&t=258s) secondary cluster. If you're building an
+- [4:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=260s) AI app, you might consider paying for a
+- [4:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=262s) vector database like Pine Cone. But
+- [4:24](https://www.youtube.com/watch?v=TdondBmyNXc&t=264s) keeping vector data separate from your
+- [4:26](https://www.youtube.com/watch?v=TdondBmyNXc&t=266s) relational data creates an architectural
+- [4:28](https://www.youtube.com/watch?v=TdondBmyNXc&t=268s) nightmare known as the hybrid search
+- [4:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=270s) problem. If you need to find documents
+- [4:31](https://www.youtube.com/watch?v=TdondBmyNXc&t=271s) semantically similar to a user prompt,
+- [4:33](https://www.youtube.com/watch?v=TdondBmyNXc&t=273s) but only if they were authored by a
+- [4:35](https://www.youtube.com/watch?v=TdondBmyNXc&t=275s) specific user last week, querying two
+- [4:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=277s) different databases and cross
+- [4:39](https://www.youtube.com/watch?v=TdondBmyNXc&t=279s) referencing the results over a network
+- [4:41](https://www.youtube.com/watch?v=TdondBmyNXc&t=281s) is incredibly slow. You can handle this
+- [4:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=282s) entirely within Postgress using the PG
+- [4:44](https://www.youtube.com/watch?v=TdondBmyNXc&t=284s) vector extension. It allows you to store
+- [4:46](https://www.youtube.com/watch?v=TdondBmyNXc&t=286s) highdimensional arrays right next to
+- [4:48](https://www.youtube.com/watch?v=TdondBmyNXc&t=288s) your core application data and supports
+- [4:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=290s) HNSW or hierarchical navigable small
+- [4:53](https://www.youtube.com/watch?v=TdondBmyNXc&t=293s) world indexes. HNSW is a graph-based
+- [4:55](https://www.youtube.com/watch?v=TdondBmyNXc&t=295s) algorithm for approximate nearest
+- [4:57](https://www.youtube.com/watch?v=TdondBmyNXc&t=297s) neighbor search that organizes vectors
+- [4:59](https://www.youtube.com/watch?v=TdondBmyNXc&t=299s) into a multi-layered structure acting as
+- [5:01](https://www.youtube.com/watch?v=TdondBmyNXc&t=301s) a highdimensional skip list. It allows
+- [5:03](https://www.youtube.com/watch?v=TdondBmyNXc&t=303s) for fast scalable vector searches by
+- [5:05](https://www.youtube.com/watch?v=TdondBmyNXc&t=305s) starting at a top layer with few
+- [5:07](https://www.youtube.com/watch?v=TdondBmyNXc&t=307s) longrange connections and moving to
+- [5:09](https://www.youtube.com/watch?v=TdondBmyNXc&t=309s) lower denser layers to refine the
+- [5:11](https://www.youtube.com/watch?v=TdondBmyNXc&t=311s) search. This minimizes the number of
+- [5:13](https://www.youtube.com/watch?v=TdondBmyNXc&t=313s) distance calculations needed, allowing
+- [5:15](https://www.youtube.com/watch?v=TdondBmyNXc&t=315s) the database to rapidly navigate through
+- [5:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=317s) neighborhoods of similar data points to
+- [5:18](https://www.youtube.com/watch?v=TdondBmyNXc&t=318s) find approximate nearest neighbors in
+- [5:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=320s) milliseconds. Ultimately, you can
+- [5:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=322s) execute this complex vector math
+- [5:23](https://www.youtube.com/watch?v=TdondBmyNXc&t=323s) natively while simultaneously applying
+- [5:26](https://www.youtube.com/watch?v=TdondBmyNXc&t=326s) strict relational filters. We've been
+- [5:28](https://www.youtube.com/watch?v=TdondBmyNXc&t=328s) talking a lot about how powerful
+- [5:29](https://www.youtube.com/watch?v=TdondBmyNXc&t=329s) Postgress is, but let's be honest,
+- [5:31](https://www.youtube.com/watch?v=TdondBmyNXc&t=331s) provisioning, scaling, and managing
+- [5:32](https://www.youtube.com/watch?v=TdondBmyNXc&t=332s) testing environments for it can still be
+- [5:34](https://www.youtube.com/watch?v=TdondBmyNXc&t=334s) a massive headache, and that's exactly
+- [5:36](https://www.youtube.com/watch?v=TdondBmyNXc&t=336s) where today's sponsor, Neon, comes in.
+- [5:38](https://www.youtube.com/watch?v=TdondBmyNXc&t=338s) Neon is a fully managed serverless
+- [5:40](https://www.youtube.com/watch?v=TdondBmyNXc&t=340s) Postgress platform built specifically
+- [5:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=342s) for the cloud. They've fundamentally
+- [5:43](https://www.youtube.com/watch?v=TdondBmyNXc&t=343s) re-engineered Postgress by separating
+- [5:45](https://www.youtube.com/watch?v=TdondBmyNXc&t=345s) compute from storage, which unlocks
+- [5:47](https://www.youtube.com/watch?v=TdondBmyNXc&t=347s) features you just can't get with a
+- [5:48](https://www.youtube.com/watch?v=TdondBmyNXc&t=348s) traditional setup. My absolute favorite
+- [5:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=350s) part about Neon is database branching.
+- [5:52](https://www.youtube.com/watch?v=TdondBmyNXc&t=352s) Just like you branch your code in Git,
+- [5:53](https://www.youtube.com/watch?v=TdondBmyNXc&t=353s) Neon lets you instantly branch your
+- [5:55](https://www.youtube.com/watch?v=TdondBmyNXc&t=355s) Postgress database. Want to test a risky
+- [5:57](https://www.youtube.com/watch?v=TdondBmyNXc&t=357s) schema migration or a complex query?
+- [5:59](https://www.youtube.com/watch?v=TdondBmyNXc&t=359s) Just click a button, spin up a copy of
+- [6:01](https://www.youtube.com/watch?v=TdondBmyNXc&t=361s) your database in seconds with all of its
+- [6:03](https://www.youtube.com/watch?v=TdondBmyNXc&t=363s) data, and run your tests. If you mess
+- [6:05](https://www.youtube.com/watch?v=TdondBmyNXc&t=365s) up, your prod database remains
+- [6:06](https://www.youtube.com/watch?v=TdondBmyNXc&t=366s) completely untouched. It completely
+- [6:08](https://www.youtube.com/watch?v=TdondBmyNXc&t=368s) changes how you handle dev and staging
+- [6:10](https://www.youtube.com/watch?v=TdondBmyNXc&t=370s) environments. Plus, because Neon is true
+- [6:12](https://www.youtube.com/watch?v=TdondBmyNXc&t=372s) serverless, it automatically scales
+- [6:14](https://www.youtube.com/watch?v=TdondBmyNXc&t=374s) compute based on your application's
+- [6:16](https://www.youtube.com/watch?v=TdondBmyNXc&t=376s) workload and scales down to zero when
+- [6:18](https://www.youtube.com/watch?v=TdondBmyNXc&t=378s) it's not in use. You don't have to
+- [6:19](https://www.youtube.com/watch?v=TdondBmyNXc&t=379s) overprovision servers, meaning you only
+- [6:21](https://www.youtube.com/watch?v=TdondBmyNXc&t=381s) pay for exactly what you use. Whether
+- [6:23](https://www.youtube.com/watch?v=TdondBmyNXc&t=383s) you're building a weekend side project
+- [6:25](https://www.youtube.com/watch?v=TdondBmyNXc&t=385s) or a hightraic application, Neon makes
+- [6:27](https://www.youtube.com/watch?v=TdondBmyNXc&t=387s) Postgress feel modern, fast, and
+- [6:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=390s) frictionless. Click the link in the
+- [6:31](https://www.youtube.com/watch?v=TdondBmyNXc&t=391s) description to sign up and deploy your
+- [6:32](https://www.youtube.com/watch?v=TdondBmyNXc&t=392s) first serverless Postgress database on
+- [6:34](https://www.youtube.com/watch?v=TdondBmyNXc&t=394s) Neon for free in just seconds. A huge
+- [6:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=397s) thanks to Neon for sponsoring this
+- [6:38](https://www.youtube.com/watch?v=TdondBmyNXc&t=398s) video. Now, back to even more Postgress.
+- [6:41](https://www.youtube.com/watch?v=TdondBmyNXc&t=401s) If you're building applications that
+- [6:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=402s) rely heavily on maps or routing,
+- [6:44](https://www.youtube.com/watch?v=TdondBmyNXc&t=404s) Postgress isn't just an alternative. It
+- [6:46](https://www.youtube.com/watch?v=TdondBmyNXc&t=406s) is the undisputed industry gold
+- [6:48](https://www.youtube.com/watch?v=TdondBmyNXc&t=408s) standard. The PostGIS extension
+- [6:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=410s) transforms Postgress into a spatial
+- [6:52](https://www.youtube.com/watch?v=TdondBmyNXc&t=412s) powerhouse using the gist or generalized
+- [6:54](https://www.youtube.com/watch?v=TdondBmyNXc&t=414s) search tree index. If you ask the
+- [6:56](https://www.youtube.com/watch?v=TdondBmyNXc&t=416s) database to find all coffee shops within
+- [6:58](https://www.youtube.com/watch?v=TdondBmyNXc&t=418s) a complex geographic polygon, doing raw
+- [7:01](https://www.youtube.com/watch?v=TdondBmyNXc&t=421s) mathematical distance calculations on
+- [7:03](https://www.youtube.com/watch?v=TdondBmyNXc&t=423s) every coordinate would crash the server.
+- [7:04](https://www.youtube.com/watch?v=TdondBmyNXc&t=424s) Instead, a generalized search tree draws
+- [7:07](https://www.youtube.com/watch?v=TdondBmyNXc&t=427s) simple overlapping bounding boxes around
+- [7:09](https://www.youtube.com/watch?v=TdondBmyNXc&t=429s) your geographic shapes. The database
+- [7:11](https://www.youtube.com/watch?v=TdondBmyNXc&t=431s) first checks these simple boxes
+- [7:13](https://www.youtube.com/watch?v=TdondBmyNXc&t=433s) instantly discarding millions of data
+- [7:15](https://www.youtube.com/watch?v=TdondBmyNXc&t=435s) points that aren't even close and only
+- [7:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=437s) performs the heavy precise geometric
+- [7:19](https://www.youtube.com/watch?v=TdondBmyNXc&t=439s) math on the handful of points that
+- [7:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=440s) remain. This routinely outperforms
+- [7:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=442s) standalone GIS systems. On the other
+- [7:24](https://www.youtube.com/watch?v=TdondBmyNXc&t=444s) hand, when handling massive volumes of
+- [7:26](https://www.youtube.com/watch?v=TdondBmyNXc&t=446s) telemetry or event logs, developers
+- [7:28](https://www.youtube.com/watch?v=TdondBmyNXc&t=448s) reach for time series databases.
+- [7:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=450s) Postgress handles this natively through
+- [7:32](https://www.youtube.com/watch?v=TdondBmyNXc&t=452s) declarative partitioning and the highly
+- [7:34](https://www.youtube.com/watch?v=TdondBmyNXc&t=454s) underutilized brin or block range index.
+- [7:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=457s) Instead of storing billions of logs in
+- [7:39](https://www.youtube.com/watch?v=TdondBmyNXc&t=459s) one massive table, partitioning
+- [7:41](https://www.youtube.com/watch?v=TdondBmyNXc&t=461s) transparently splits your data into
+- [7:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=462s) physical daily or monthly chunks. As
+- [7:45](https://www.youtube.com/watch?v=TdondBmyNXc&t=465s) long as your logs are inserted
+- [7:46](https://www.youtube.com/watch?v=TdondBmyNXc&t=466s) sequentially, the brin index is a
+- [7:48](https://www.youtube.com/watch?v=TdondBmyNXc&t=468s) superpower. Instead of indexing every
+- [7:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=470s) single row like a massive bloated B
+- [7:52](https://www.youtube.com/watch?v=TdondBmyNXc&t=472s) tree, it only stores the minimum and
+- [7:54](https://www.youtube.com/watch?v=TdondBmyNXc&t=474s) maximum timestamps for physical blocks
+- [7:55](https://www.youtube.com/watch?v=TdondBmyNXc&t=475s) of data on the disk. When you query for
+- [7:57](https://www.youtube.com/watch?v=TdondBmyNXc&t=477s) a specific time range, Postgress reads
+- [7:59](https://www.youtube.com/watch?v=TdondBmyNXc&t=479s) the brin index, instantly skips millions
+- [8:02](https://www.youtube.com/watch?v=TdondBmyNXc&t=482s) of physical disk pages that don't
+- [8:04](https://www.youtube.com/watch?v=TdondBmyNXc&t=484s) contain your target timestamps, and
+- [8:05](https://www.youtube.com/watch?v=TdondBmyNXc&t=485s) scans only the tiny fraction that do.
+- [8:08](https://www.youtube.com/watch?v=TdondBmyNXc&t=488s) How about for complex dashboards? The
+- [8:10](https://www.youtube.com/watch?v=TdondBmyNXc&t=490s) knee-jerk reaction is to pipe data into
+- [8:12](https://www.youtube.com/watch?v=TdondBmyNXc&t=492s) expensive data warehouses like
+- [8:14](https://www.youtube.com/watch?v=TdondBmyNXc&t=494s) snowflake. You can bypass this by
+- [8:15](https://www.youtube.com/watch?v=TdondBmyNXc&t=495s) leveraging Postgress materialized views.
+- [8:18](https://www.youtube.com/watch?v=TdondBmyNXc&t=498s) A standard view runs its underlying
+- [8:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=500s) query from scratch every time a user
+- [8:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=502s) hits the dashboard, crashing your
+- [8:23](https://www.youtube.com/watch?v=TdondBmyNXc&t=503s) database under load. A materialized view
+- [8:25](https://www.youtube.com/watch?v=TdondBmyNXc&t=505s) runs the heavy aggregation just once and
+- [8:27](https://www.youtube.com/watch?v=TdondBmyNXc&t=507s) physically saves that calculated result
+- [8:29](https://www.youtube.com/watch?v=TdondBmyNXc&t=509s) to the disk. To prevent stale data,
+- [8:31](https://www.youtube.com/watch?v=TdondBmyNXc&t=511s) Postgress uses the refresh materialized
+- [8:33](https://www.youtube.com/watch?v=TdondBmyNXc&t=513s) view concurrently command provided your
+- [8:35](https://www.youtube.com/watch?v=TdondBmyNXc&t=515s) view has a unique index. It calculates
+- [8:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=517s) the fresh analytics entirely in the
+- [8:39](https://www.youtube.com/watch?v=TdondBmyNXc&t=519s) background, compares the differences and
+- [8:41](https://www.youtube.com/watch?v=TdondBmyNXc&t=521s) seamlessly hot swaps the updated rows
+- [8:44](https://www.youtube.com/watch?v=TdondBmyNXc&t=524s) into place without ever locking out your
+- [8:46](https://www.youtube.com/watch?v=TdondBmyNXc&t=526s) end users. For years, we've blindly
+- [8:48](https://www.youtube.com/watch?v=TdondBmyNXc&t=528s) accepted that you need to write and
+- [8:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=530s) maintain thousands of lines of
+- [8:51](https://www.youtube.com/watch?v=TdondBmyNXc&t=531s) boilerplate Node.js JS or Python code
+- [8:53](https://www.youtube.com/watch?v=TdondBmyNXc&t=533s) just to shuttle JSON between your
+- [8:55](https://www.youtube.com/watch?v=TdondBmyNXc&t=535s) database and your front end. You can
+- [8:57](https://www.youtube.com/watch?v=TdondBmyNXc&t=537s) incinerate this entire middleware layer
+- [8:59](https://www.youtube.com/watch?v=TdondBmyNXc&t=539s) using tools like post REST or the PG
+- [9:02](https://www.youtube.com/watch?v=TdondBmyNXc&t=542s) GraphQL extension. Instead of manually
+- [9:04](https://www.youtube.com/watch?v=TdondBmyNXc&t=544s) writing a new controller and endpoint
+- [9:06](https://www.youtube.com/watch?v=TdondBmyNXc&t=546s) every time you add a database table,
+- [9:07](https://www.youtube.com/watch?v=TdondBmyNXc&t=547s) these tools analyze your schema and
+- [9:09](https://www.youtube.com/watch?v=TdondBmyNXc&t=549s) automatically generate a fully
+- [9:11](https://www.youtube.com/watch?v=TdondBmyNXc&t=551s) documented highly performant REST or
+- [9:13](https://www.youtube.com/watch?v=TdondBmyNXc&t=553s) GraphQL API on the fly. And before you
+- [9:15](https://www.youtube.com/watch?v=TdondBmyNXc&t=555s) panic about security, Postgress handles
+- [9:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=557s) that natively, too. By leveraging rowle
+- [9:19](https://www.youtube.com/watch?v=TdondBmyNXc&t=559s) security, you can write strict
+- [9:20](https://www.youtube.com/watch?v=TdondBmyNXc&t=560s) cryptographic policies directly in the
+- [9:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=562s) database that guarantee a user can only
+- [9:24](https://www.youtube.com/watch?v=TdondBmyNXc&t=564s) ever read or write their own specific
+- [9:26](https://www.youtube.com/watch?v=TdondBmyNXc&t=566s) rows based on their authentication
+- [9:28](https://www.youtube.com/watch?v=TdondBmyNXc&t=568s) token. Your database securely becomes
+- [9:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=570s) your entire backend, eliminating the
+- [9:32](https://www.youtube.com/watch?v=TdondBmyNXc&t=572s) need for a fleet of API servers. While
+- [9:34](https://www.youtube.com/watch?v=TdondBmyNXc&t=574s) the just use Postgress philosophy is
+- [9:36](https://www.youtube.com/watch?v=TdondBmyNXc&t=576s) incredibly powerful, you shouldn't
+- [9:38](https://www.youtube.com/watch?v=TdondBmyNXc&t=578s) entirely abandon your critical thinking.
+- [9:40](https://www.youtube.com/watch?v=TdondBmyNXc&t=580s) It isn't a silver bullet. Postgress
+- [9:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=582s) scales vertically with exceptional
+- [9:43](https://www.youtube.com/watch?v=TdondBmyNXc&t=583s) grace, but horizontally sharding a
+- [9:45](https://www.youtube.com/watch?v=TdondBmyNXc&t=585s) monolithic database to handle extreme
+- [9:47](https://www.youtube.com/watch?v=TdondBmyNXc&t=587s) scale introduces immense complexity. If
+- [9:49](https://www.youtube.com/watch?v=TdondBmyNXc&t=589s) your application actually needs to
+- [9:50](https://www.youtube.com/watch?v=TdondBmyNXc&t=590s) ingest millions of telemetry events per
+- [9:52](https://www.youtube.com/watch?v=TdondBmyNXc&t=592s) second or requires submillisecond
+- [9:54](https://www.youtube.com/watch?v=TdondBmyNXc&t=594s) in-memory caching for millions of
+- [9:56](https://www.youtube.com/watch?v=TdondBmyNXc&t=596s) concurrent websockets, you absolutely
+- [9:58](https://www.youtube.com/watch?v=TdondBmyNXc&t=598s) must adopt specialized distributed
+- [10:00](https://www.youtube.com/watch?v=TdondBmyNXc&t=600s) tools. However, until you cross that
+- [10:02](https://www.youtube.com/watch?v=TdondBmyNXc&t=602s) threshold of massive enterprise scale,
+- [10:04](https://www.youtube.com/watch?v=TdondBmyNXc&t=604s) leaning on the core battle tested
+- [10:06](https://www.youtube.com/watch?v=TdondBmyNXc&t=606s) mechanics of Postgress to run your
+- [10:08](https://www.youtube.com/watch?v=TdondBmyNXc&t=608s) entire stack is arguably the smartest
+- [10:10](https://www.youtube.com/watch?v=TdondBmyNXc&t=610s) and most cost-effective engineering
+- [10:11](https://www.youtube.com/watch?v=TdondBmyNXc&t=611s) decision you can make. Seriously, to
+- [10:14](https://www.youtube.com/watch?v=TdondBmyNXc&t=614s) really level up as a software engineer,
+- [10:15](https://www.youtube.com/watch?v=TdondBmyNXc&t=615s) you have to build hard things. That's
+- [10:17](https://www.youtube.com/watch?v=TdondBmyNXc&t=617s) why I highly recommend Code Crafters.
+- [10:19](https://www.youtube.com/watch?v=TdondBmyNXc&t=619s) Instead of building basic apps, they
+- [10:21](https://www.youtube.com/watch?v=TdondBmyNXc&t=621s) guide you through building real
+- [10:22](https://www.youtube.com/watch?v=TdondBmyNXc&t=622s) developer tooling from scratch. You'll
+- [10:23](https://www.youtube.com/watch?v=TdondBmyNXc&t=623s) write your own working versions of
+- [10:24](https://www.youtube.com/watch?v=TdondBmyNXc&t=624s) Reddus, Git, CFKA, Docker, and even
+- [10:27](https://www.youtube.com/watch?v=TdondBmyNXc&t=627s) modern AI tools like Claude Code. It
+- [10:29](https://www.youtube.com/watch?v=TdondBmyNXc&t=629s) completely changes how you understand
+- [10:30](https://www.youtube.com/watch?v=TdondBmyNXc&t=630s) software. Check the description for a
+- [10:32](https://www.youtube.com/watch?v=TdondBmyNXc&t=632s) link that automatically applies a 40%
+- [10:34](https://www.youtube.com/watch?v=TdondBmyNXc&t=634s) discount to your account. Also in the
+- [10:36](https://www.youtube.com/watch?v=TdondBmyNXc&t=636s) description is a link to my free
+- [10:37](https://www.youtube.com/watch?v=TdondBmyNXc&t=637s) newsletter where I share exclusive deep
+- [10:38](https://www.youtube.com/watch?v=TdondBmyNXc&t=638s) dives on system design and real world
+- [10:40](https://www.youtube.com/watch?v=TdondBmyNXc&t=640s) backend development. The stuff you won't
+- [10:42](https://www.youtube.com/watch?v=TdondBmyNXc&t=642s) find in basic coding tutorials.
+
+## Transcript (Paragraf)
+
+I just replaced my entire tech stack with Postgress. Modern software engineering has basically become a subscription management simulator. We've been gaslit by cloud vendors into believing that to build even a basic application, we need to stitch together a fragile distributed web of highly specialized microservices. You wire up a Reddus instance for caching, a CFKA cluster for background jobs, elastic search just to power a simple search bar and a dedicated vector database for that one AI feature you tacked on. By the time you finally deploy your app to your highly demanding user base of yourself and your mom, you're paying a dozen different Y Combinatorbacked SAS startups just to keep the lights on. It is an overengineered, wildly overpriced trap. But what if I told you that you could take almost all of those shiny cloud dependencies, toss them directly into the incinerator and replace them with a single piece of boring 30-year-old open-source software? The dirty little secret the tech industry doesn't want you to know is that one battle tested tool cannibalize your entire architecture. Today we're stripping your stack down to one unstoppable source of truth, PostgreSQL. Here's how you use Postgress to replace literally everything. Before we start violently dismantling your current architecture, let's look at the weapon that we're using. At its core, Postcrestql is an open- source object relational database system that has been in active development for over three decades. Out of the box, it gives you rocksolid acid compliance, meaning when your cheap cloud server inevitably crashes, your user data isn't corrupted. But the real reason it cannibalize your entire stack is its extensibility. It doesn't just store standard rows and columns. It supports advanced custom data types, multi-dimensional arrays, geometric shapes, and key value stores. This architectural flexibility has led to a massive ecosystem of thirdparty extensions. It's basically the Skyrim of databases, a rockolid foundation that you can aggressively mod until it does exactly what you want. Here is how you use it to replace everything. One of the great debates among web developers is SQL versus NoSQL. And the core selling point of NoSQL is handling unstructured data. You no longer need a separate database like MongoDB just to do this. Postgress offers deeply integrated native support for JSON through its JSON B data type which fundamentally changes how data is processed. The B stands for binary. Unlike standard text storage that must be parsed every time a query is run, JSON B converts your JSON payload into a decomposed binary format at the moment of insertion. The true magic unlocks when you apply a gin or generalized inverted index to this column. An inverted index works exactly like the index at the back of a textbook. Instead of scanning every database row looking for a specific key, the index maps the keys directly to the row IDs where they exist. This allows you to query deeply nested JSON properties instantly and join those documents with traditional relational tables in a single asset compliant transaction. You get the exact schema flexibility of NoSQL without sacrificing data integrity. Provisioning Rabbit MQ or Reddus purely for reliable task distribution introduces massive architectural overhead. But building a queue in a standard SQL database usually leads to deadlocks. Postgress solved this elegantly with its native concurrency control, specifically the four update skip locked clause. When building a background worker system, the traditional problem is that two workers might try to grab the same pending job row at the exact same time. One locks it and the other gets stuck waiting. Adding skip locked changes the physics of the query. It instructs the database engine, grab the first available row, lock it so no one else can touch it. But if you hit a row that is already locked by another worker, don't wait. Just skip it and grab the next one. This turns a standard relational table into a highly concurrent weight-free message cue capable of processing thousands of jobs per second. While specialized tools like Elastic Search are mandatory for globally distributed log analysis, using them just to power a search bar in your app is massive overkill. Postgress is fully equipped to power advanced full text search directly by stripping language down to its mechanical roots using TS vector and TS query. When you insert text into a TS vector column, Postgress parses it, removes useless stop words, and applies linguistic stemming. So a word like running simply becomes run. Furthermore, you can apply the pg triagram extension for fuzzy matching, the ability to find accurate results even when a user makes a typo. It does this using triagrams, which simply breaks words down into three-letter chunks. If a user misspells Postgrql as Postgress with two S's, the database doesn't look for an exact match. It finds the overlapping three-letter patterns and returns the correct result anyway, giving you a highly performant typo tolerant search engine without syncing data to a secondary cluster. If you're building an AI app, you might consider paying for a vector database like Pine Cone. But keeping vector data separate from your relational data creates an architectural nightmare known as the hybrid search problem. If you need to find documents semantically similar to a user prompt, but only if they were authored by a specific user last week, querying two different databases and cross referencing the results over a network is incredibly slow. You can handle this entirely within Postgress using the PG vector extension. It allows you to store highdimensional arrays right next to your core application data and supports HNSW or hierarchical navigable small world indexes. HNSW is a graph-based algorithm for approximate nearest neighbor search that organizes vectors into a multi-layered structure acting as a highdimensional skip list. It allows for fast scalable vector searches by starting at a top layer with few longrange connections and moving to lower denser layers to refine the search. This minimizes the number of distance calculations needed, allowing the database to rapidly navigate through neighborhoods of similar data points to find approximate nearest neighbors in milliseconds. Ultimately, you can execute this complex vector math natively while simultaneously applying strict relational filters. We've been talking a lot about how powerful Postgress is, but let's be honest, provisioning, scaling, and managing testing environments for it can still be a massive headache, and that's exactly where today's sponsor, Neon, comes in. Neon is a fully managed serverless Postgress platform built specifically for the cloud. They've fundamentally re-engineered Postgress by separating compute from storage, which unlocks features you just can't get with a traditional setup. My absolute favorite part about Neon is database branching. Just like you branch your code in Git, Neon lets you instantly branch your Postgress database. Want to test a risky schema migration or a complex query? Just click a button, spin up a copy of your database in seconds with all of its data, and run your tests. If you mess up, your prod database remains completely untouched. It completely changes how you handle dev and staging environments. Plus, because Neon is true serverless, it automatically scales compute based on your application's workload and scales down to zero when it's not in use. You don't have to overprovision servers, meaning you only pay for exactly what you use. Whether you're building a weekend side project or a hightraic application, Neon makes Postgress feel modern, fast, and frictionless. Click the link in the description to sign up and deploy your first serverless Postgress database on Neon for free in just seconds. A huge thanks to Neon for sponsoring this video. Now, back to even more Postgress. If you're building applications that rely heavily on maps or routing, Postgress isn't just an alternative. It is the undisputed industry gold standard. The PostGIS extension transforms Postgress into a spatial powerhouse using the gist or generalized search tree index. If you ask the database to find all coffee shops within a complex geographic polygon, doing raw mathematical distance calculations on every coordinate would crash the server. Instead, a generalized search tree draws simple overlapping bounding boxes around your geographic shapes. The database first checks these simple boxes instantly discarding millions of data points that aren't even close and only performs the heavy precise geometric math on the handful of points that remain. This routinely outperforms standalone GIS systems. On the other hand, when handling massive volumes of telemetry or event logs, developers reach for time series databases. Postgress handles this natively through declarative partitioning and the highly underutilized brin or block range index. Instead of storing billions of logs in one massive table, partitioning transparently splits your data into physical daily or monthly chunks. As long as your logs are inserted sequentially, the brin index is a superpower. Instead of indexing every single row like a massive bloated B tree, it only stores the minimum and maximum timestamps for physical blocks of data on the disk. When you query for a specific time range, Postgress reads the brin index, instantly skips millions of physical disk pages that don't contain your target timestamps, and scans only the tiny fraction that do. How about for complex dashboards? The knee-jerk reaction is to pipe data into expensive data warehouses like snowflake. You can bypass this by leveraging Postgress materialized views. A standard view runs its underlying query from scratch every time a user hits the dashboard, crashing your database under load. A materialized view runs the heavy aggregation just once and physically saves that calculated result to the disk. To prevent stale data, Postgress uses the refresh materialized view concurrently command provided your view has a unique index. It calculates the fresh analytics entirely in the background, compares the differences and seamlessly hot swaps the updated rows into place without ever locking out your end users. For years, we've blindly accepted that you need to write and maintain thousands of lines of boilerplate Node.js JS or Python code just to shuttle JSON between your database and your front end. You can incinerate this entire middleware layer using tools like post REST or the PG GraphQL extension. Instead of manually writing a new controller and endpoint every time you add a database table, these tools analyze your schema and automatically generate a fully documented highly performant REST or GraphQL API on the fly. And before you panic about security, Postgress handles that natively, too. By leveraging rowle security, you can write strict cryptographic policies directly in the database that guarantee a user can only ever read or write their own specific rows based on their authentication token. Your database securely becomes your entire backend, eliminating the need for a fleet of API servers. While the just use Postgress philosophy is incredibly powerful, you shouldn't entirely abandon your critical thinking. It isn't a silver bullet. Postgress scales vertically with exceptional grace, but horizontally sharding a monolithic database to handle extreme scale introduces immense complexity. If your application actually needs to ingest millions of telemetry events per second or requires submillisecond in-memory caching for millions of concurrent websockets, you absolutely must adopt specialized distributed tools. However, until you cross that threshold of massive enterprise scale, leaning on the core battle tested mechanics of Postgress to run your entire stack is arguably the smartest and most cost-effective engineering decision you can make. Seriously, to really level up as a software engineer, you have to build hard things. That's why I highly recommend Code Crafters. Instead of building basic apps, they guide you through building real developer tooling from scratch. You'll write your own working versions of Reddus, Git, CFKA, Docker, and even modern AI tools like Claude Code. It completely changes how you understand software. Check the description for a link that automatically applies a 40% discount to your account. Also in the description is a link to my free newsletter where I share exclusive deep dives on system design and real world backend development. The stuff you won't find in basic coding tutorials.
